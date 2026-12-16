@@ -1,0 +1,79 @@
+# Builds a macOS .dmg of this fork for Apple silicon Macs and attaches it to
+# the run as a downloadable artifact. Nothing is published.
+#
+# The app has no Apple developer certificate, so it is signed ad hoc
+# ("codesign --sign -"). That is enough for an Apple silicon Mac to run it,
+# but Gatekeeper still blocks the first launch of a downloaded copy: after
+# copying it to Applications, run
+#   xattr -cr /Applications/Ferdium.app
+# or right-click the app, choose Open, and confirm.
+
+name: macOS dmg
+
+on:
+  push:
+    branches: [macos-native-look]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-dmg-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dmg:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out code and the recipes submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Use the Node.js version in .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Package recipes
+        working-directory: ./recipes
+        run: |
+          pnpm install
+          pnpm package
+
+      - name: Build the app bundle (Apple silicon, unsigned)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: pnpm build --publish never --mac dir --arm64 -c.mac.identity=null
+
+      - name: Sign ad hoc and make the dmg
+        run: |
+          APP=$(ls -d out/mac-arm64/*.app | head -n 1)
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+
+          VERSION=$(node -p "require('./package.json').version")
+          SHA=$(git rev-parse --short HEAD)
+          DMG="out/Baerdium-${VERSION}-${SHA}-arm64.dmg"
+
+          STAGING=$(mktemp -d)
+          cp -R "$APP" "$STAGING/"
+          ln -s /Applications "$STAGING/Applications"
+          hdiutil create -volname Baerdium -srcfolder "$STAGING" -ov -format UDZO "$DMG"
+          echo "DMG=$DMG" >> "$GITHUB_ENV"
+
+      - name: Upload the dmg
+        uses: actions/upload-artifact@v4
+        with:
+          name: baerdium-macos-arm64
+          path: ${{ env.DMG }}
+          if-no-files-found: error
+          retention-days: 14
