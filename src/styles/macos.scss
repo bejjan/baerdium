@@ -1,0 +1,183 @@
+// Native-looking macOS skin.
+//
+// Applies only on macOS (index.html adds the platform, `darwin`, as a class on
+// <body>). Selectors start with `body.darwin` so they win over the styles the
+// appearance feature injects at runtime. Only colors, fonts, radii and
+// backgrounds change here; sizes stay with the appearance settings.
+
+$mac-font:
+  -apple-system,
+  BlinkMacSystemFont,
+  'SF Pro Text',
+  'Helvetica Neue',
+  sans-serif;
+$mac-red: #ff3b30;
+$mac-red-dark: #ff453a;
+$mac-blue: #007aff;
+
+body.darwin {
+  font-family: $mac-font;
+  -webkit-font-smoothing: antialiased;
+
+  // Let the window's vibrancy show through behind the sidebar.
+  &,
+  .app,
+  .app .app__content,
+  .sidebar,
+  .workspaces-drawer {
+    background: transparent;
+  }
+
+  input,
+  textarea,
+  select,
+  button,
+  .franz-form,
+  .settings,
+  .tab-item__label {
+    font-family: $mac-font;
+  }
+
+  // Content area: opaque, with a hairline separator from the sidebar.
+  .app .app__service {
+    background: #fff;
+    box-shadow: -1px 0 0 rgba(0, 0, 0, 0.1);
+  }
+
+  // Sidebar items: no boxes, a rounded selection like Finder's sidebar.
+  .tab-item {
+    border: 0;
+    border-radius: 8px;
+
+    &:hover:not(.is-active) {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    &.is-active {
+      border: 0;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .tab-item__label {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(0, 0, 0, 0.75);
+    }
+
+    .tab-item__icon {
+      border-radius: 7px;
+    }
+
+    // Unread badge in the style of the Dock and Mail.
+    .tab-item__message-count {
+      background: $mac-red;
+      font-weight: 600;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+
+      &.is-indirect {
+        background: rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    .tab-item__shortcut-index {
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  .sidebar .sidebar__button {
+    color: rgba(0, 0, 0, 0.5);
+
+    &:hover,
+    &:active {
+      color: rgba(0, 0, 0, 0.75);
+    }
+
+    &:first-of-type,
+    &.sidebar__button--workspaces.is-active {
+      box-shadow: none;
+    }
+  }
+
+  .sidebar .sidebar__add-service {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  // Thin overlay scrollbars like macOS.
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  // Dark appearance.
+  &.theme__dark {
+    &,
+    .app,
+    .app .app__content,
+    .sidebar,
+    .workspaces-drawer {
+      background: transparent;
+    }
+
+    .app .app__service {
+      background: #1e1e1e;
+      box-shadow: -1px 0 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .tab-item {
+      &:hover:not(.is-active) {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      &.is-active {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .tab-item__label {
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      .tab-item__message-count {
+        background: $mac-red-dark;
+        box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.4);
+
+        &.is-indirect {
+          background: rgba(255, 255, 255, 0.3);
+        }
+      }
+
+      .tab-item__shortcut-index {
+        background: rgba(255, 255, 255, 0.25);
+      }
+    }
+
+    .sidebar .sidebar__button {
+      color: rgba(255, 255, 255, 0.55);
+
+      &:hover,
+      &:active {
+        color: rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    .sidebar .sidebar__add-service {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      background-clip: content-box;
+    }
+  }
+}

@@ -273,7 +273,17 @@ const createWindow = () => {
     show: false,
     titleBarStyle: isMac ? 'hidden' : 'default',
     frame: isLinux,
-    backgroundColor,
+    // On macOS the window is transparent so the sidebar can use the native
+    // translucent "sidebar" material, like Mail or Finder.
+    backgroundColor: isMac ? '#00000000' : backgroundColor,
+    ...(isMac
+      ? {
+          vibrancy: 'sidebar' as const,
+          visualEffectState: 'followWindow' as const,
+          trafficLightPosition: { x: 14, y: 14 },
+          roundedCorners: true,
+        }
+      : {}),
     webPreferences: {
       spellcheck: retrieveSettingValue(
         'enableSpellchecking',

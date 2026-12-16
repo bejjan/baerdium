@@ -34,3 +34,6 @@
 @use './select.scss';
 @use './image-upload.scss';
 @use './slider.scss';
+
+// macOS skin, last so it overrides the rules above
+@use './macos.scss';
