@@ -35,6 +35,9 @@ const styles = (theme: Theme) => ({
     position: 'absolute' as Property.Position,
     transition: buttonTransition,
   },
+  toggleActive: {
+    background: theme.toggleBackgroundActive,
+  },
   buttonActive: {
     background: theme.toggleButtonActive,
     left: theme.toggleWidth - theme.toggleHeight + 1,
@@ -89,6 +92,7 @@ class Toggle extends Component<IProps> {
           <div
             className={classnames({
               [`${classes.toggle}`]: true,
+              [`${classes.toggleActive}`]: checked,
               [`${classes.disabled}`]: disabled,
             })}
           >

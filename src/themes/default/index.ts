@@ -124,6 +124,7 @@ export default (brandPrimary: string) => {
 
     // Toggle
     toggleBackground: legacyStyles.themeGrayLighter,
+    toggleBackgroundActive: legacyStyles.themeGrayLighter,
     toggleButton: legacyStyles.themeGrayLight,
     toggleButtonActive: brandPrimary,
     toggleWidth: 40,

@@ -1,6 +1,7 @@
 import makeDarkThemeConfig from './dark';
 import makeDefaultThemeConfig from './default';
 import { themeBrandPrimary } from './legacy';
+import withMacOSLook from './macos';
 
 export enum ThemeType {
   default = 'default',
@@ -10,10 +11,13 @@ export enum ThemeType {
 export const theme = (
   themeId: ThemeType,
   brandColor: string = themeBrandPrimary,
+  platform: string = process.platform,
 ) => {
-  return themeId === ThemeType.dark
+  const isDark = themeId === ThemeType.dark;
+  const config = isDark
     ? makeDarkThemeConfig(brandColor)
     : makeDefaultThemeConfig(brandColor);
+  return platform === 'darwin' ? withMacOSLook(config, isDark) : config;
 };
 
 const defaultThemeConfigWithDefaultAccentColor =

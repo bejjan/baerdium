@@ -73,6 +73,7 @@ export default (brandPrimary: string) => {
 
     // Toggle
     toggleBackground: legacyStyles.darkThemeGray,
+    toggleBackgroundActive: legacyStyles.darkThemeGray,
     toggleButton: legacyStyles.darkThemeGrayLighter,
 
     // Button
