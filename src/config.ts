@@ -5,7 +5,17 @@ import { defineMessages } from 'react-intl';
 
 import { shiftKey } from './environment';
 
-export const DEFAULT_ACCENT_COLOR = '#7367F0';
+// Ferdium's own purple: the default accent color everywhere but macOS.
+export const FERDIUM_ACCENT_COLOR = '#7367F0';
+
+// macOS uses its system blue for controls and selections. OS_PLATFORM lets a
+// developer preview the macOS look on another platform.
+export const MACOS_ACCENT_COLOR = '#007AFF';
+
+export const DEFAULT_ACCENT_COLOR =
+  (process.env.OS_PLATFORM || process.platform) === 'darwin'
+    ? MACOS_ACCENT_COLOR
+    : FERDIUM_ACCENT_COLOR;
 
 export const CHECK_INTERVAL = ms('1h'); // How often should we perform checks
 

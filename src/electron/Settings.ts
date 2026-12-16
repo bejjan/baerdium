@@ -1,6 +1,7 @@
 import { outputJsonSync, pathExistsSync, readJsonSync } from 'fs-extra';
 import { isEqual } from 'lodash';
 import { makeObservable, observable, toJS } from 'mobx';
+import { FERDIUM_ACCENT_COLOR } from '../config';
 import { userDataPath } from '../environment-remote';
 
 const debug = require('../preload-safe-debug')('Ferdium:Settings');
@@ -53,8 +54,29 @@ export default class Settings {
   }
 
   _hydrate(): void {
-    this.store = this._merge(readJsonSync(this.settingsFile));
+    this.store = this._merge(
+      this._withCurrentDefaultColors(readJsonSync(this.settingsFile)),
+    );
     debug('Hydrate store', this.type, this.allSerialized);
+  }
+
+  // The settings file stores every default on first launch, so a color still
+  // set to Ferdium's purple was never chosen by the user. Where the default is
+  // now different (macOS blue), use the new default instead.
+  _withCurrentDefaultColors(stored: object): object {
+    const next = { ...stored };
+    for (const key of ['accentColor', 'progressbarAccentColor']) {
+      const fallback = this.defaultState[key];
+      if (
+        typeof next[key] === 'string' &&
+        next[key].toLowerCase() === FERDIUM_ACCENT_COLOR.toLowerCase() &&
+        typeof fallback === 'string' &&
+        fallback !== FERDIUM_ACCENT_COLOR
+      ) {
+        next[key] = fallback;
+      }
+    }
+    return next;
   }
 
   _writeFile(settings: object = this.store): void {

@@ -5,6 +5,7 @@ import TopBarProgress from 'react-topbar-progress-indicator';
 import { pathExistsSync, readFileSync } from 'fs-extra';
 import {
   DEFAULT_APP_SETTINGS,
+  FERDIUM_ACCENT_COLOR,
   SERVICE_WEBVIEW_BORDER_RADIUS_DEFAULT,
   SERVICE_WEBVIEW_BORDER_RADIUS_MAX,
   SERVICE_WEBVIEW_BORDER_RADIUS_MIN,
@@ -590,9 +591,9 @@ const generateStyle = (settings, app) => {
     serviceWebviewBorderRadius,
   );
 
-  if (
-    accentColor.toLowerCase() !== DEFAULT_APP_SETTINGS.accentColor.toLowerCase()
-  ) {
+  // The stylesheets are built with Ferdium's purple, so any other color,
+  // the macOS default blue included, needs the generated overrides.
+  if (accentColor.toLowerCase() !== FERDIUM_ACCENT_COLOR.toLowerCase()) {
     style += generateAccentStyle(accentColor);
   }
 
