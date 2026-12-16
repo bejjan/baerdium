@@ -551,6 +551,7 @@ class EditSettingsForm extends Component<IProps, IState> {
         </div>
         <div className="settings__body">
           <form
+            className="settings__form--grouped"
             onSubmit={e => this.submit(e)}
             onChange={e => this.submit(e)}
             id="form"

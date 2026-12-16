@@ -75,7 +75,7 @@ class CreateWorkspaceForm extends Component<IProps> {
     const { form } = this;
 
     return (
-      <div className={classes.form}>
+      <div className={`${classes.form} workspaces__create-form`}>
         <Input
           {...form.$('name').bind()}
           className={classes.input}

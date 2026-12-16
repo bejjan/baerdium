@@ -89,7 +89,11 @@ class EditUserForm extends Component<IProps> {
           </span>
         </div>
         <div className="settings__body">
-          <form onSubmit={e => this.submit(e)} id="form">
+          <form
+            className="settings__form--grouped"
+            onSubmit={e => this.submit(e)}
+            id="form"
+          >
             {status.length > 0 && status.includes('data-updated') && (
               <Infobox type="success" icon="checkbox-marked-circle-outline">
                 {intl.formatMessage(messages.successInfo)}

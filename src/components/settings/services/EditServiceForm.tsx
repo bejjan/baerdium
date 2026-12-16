@@ -323,7 +323,11 @@ class EditServiceForm extends Component<IProps, IState> {
           </span>
         </div>
         <div className="settings__body">
-          <form onSubmit={e => this.submit(e)} id="form">
+          <form
+            className="settings__form--grouped"
+            onSubmit={e => this.submit(e)}
+            id="form"
+          >
             <div className="service-name">
               <Input {...form.$('name').bind()} focus />
             </div>

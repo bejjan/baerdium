@@ -1,15 +1,22 @@
 import {
   mdiBell,
   mdiBellOff,
+  mdiBellOffOutline,
+  mdiBellOutline,
   mdiCheckAll,
   mdiChevronDown,
   mdiChevronRight,
   mdiCog,
+  mdiCogOutline,
   mdiDownload,
   mdiLock,
+  mdiLockOutline,
   mdiMenu,
+  mdiPlus,
   mdiPlusBox,
+  mdiTrayArrowDown,
   mdiViewGrid,
+  mdiViewGridOutline,
   mdiViewSplitVertical,
 } from '@mdi/js';
 import { inject, observer } from 'mobx-react';
@@ -38,6 +45,30 @@ import type Service from '../../models/Service';
 import type { RealStores } from '../../stores';
 import Tabbar from '../services/tabs/Tabbar';
 import Icon from '../ui/icon';
+
+// On macOS the sidebar buttons use outline icons, which sit closer to the
+// SF Symbols macOS uses in sidebars and toolbars. OS_PLATFORM lets a
+// developer preview the macOS look on another platform.
+const macLook = (process.env.OS_PLATFORM || process.platform) === 'darwin';
+const icons = macLook
+  ? {
+      add: mdiPlus,
+      workspaces: mdiViewGridOutline,
+      bell: mdiBellOutline,
+      bellOff: mdiBellOffOutline,
+      lock: mdiLockOutline,
+      download: mdiTrayArrowDown,
+      settings: mdiCogOutline,
+    }
+  : {
+      add: mdiPlusBox,
+      workspaces: mdiViewGrid,
+      bell: mdiBell,
+      bellOff: mdiBellOff,
+      lock: mdiLock,
+      download: mdiDownload,
+      settings: mdiCog,
+    };
 
 const messages = defineMessages({
   addNewService: {
@@ -244,7 +275,7 @@ class Sidebar extends Component<IProps, IState> {
               messages.addNewService,
             )} (${addNewServiceShortcutKey(false)})`}
           >
-            <Icon icon={mdiPlusBox} size={1.5} />
+            <Icon icon={icons.add} size={1.5} />
           </button>
         ) : null}
         {!hideSplitModeButton && !isMenuCollapsed ? (
@@ -282,7 +313,7 @@ class Sidebar extends Component<IProps, IState> {
               workspaceToggleMessage,
             )} (${workspaceToggleShortcutKey(false)})`}
           >
-            <Icon icon={mdiViewGrid} size={1.5} />
+            <Icon icon={icons.workspaces} size={1.5} />
           </button>
         ) : null}
         {!hideNotificationsButton && !isMenuCollapsed ? (
@@ -300,7 +331,7 @@ class Sidebar extends Component<IProps, IState> {
               isAppMuted ? messages.unmute : messages.mute,
             )} (${muteFerdiumShortcutKey(false)})`}
           >
-            <Icon icon={isAppMuted ? mdiBellOff : mdiBell} size={1.5} />
+            <Icon icon={isAppMuted ? icons.bellOff : icons.bell} size={1.5} />
           </button>
         ) : null}
         {todosStore.isFeatureEnabledByUser && !isMenuCollapsed ? (
@@ -339,7 +370,7 @@ class Sidebar extends Component<IProps, IState> {
               messages.lockFerdium,
             )} (${lockFerdiumShortcutKey(false)})`}
           >
-            <Icon icon={mdiLock} size={1.5} />
+            <Icon icon={icons.lock} size={1.5} />
           </button>
         ) : null}
         {this.state.tooltipEnabled && (
@@ -366,7 +397,7 @@ class Sidebar extends Component<IProps, IState> {
               globalMessages.downloads,
             )} (${downloadsShortcutKey(false)})`}
           >
-            <Icon icon={mdiDownload} size={1.8} />
+            <Icon icon={icons.download} size={1.8} />
           </button>
         ) : null}
 
@@ -380,7 +411,7 @@ class Sidebar extends Component<IProps, IState> {
               globalMessages.settings,
             )} (${settingsShortcutKey(false)})`}
           >
-            <Icon icon={mdiCog} size={1.5} />
+            <Icon icon={icons.settings} size={1.5} />
             {stores!.settings.app.automaticUpdates &&
               (stores!.app.updateStatus ===
                 stores!.app.updateStatusTypes.AVAILABLE ||

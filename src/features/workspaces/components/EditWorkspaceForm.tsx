@@ -184,7 +184,7 @@ class EditWorkspaceForm extends Component<IProps> {
               Error while saving workspace
             </Infobox>
           ) : null}
-          <div className={classes.nameInput}>
+          <div className={`${classes.nameInput} settings__form--grouped`}>
             <Input {...form.$('name').bind()} />
             <Toggle {...form.$('keepLoaded').bind()} />
             <p className={`${classes.keepLoadedInfo} franz-form__label`}>
