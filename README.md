@@ -28,9 +28,9 @@ Settings window, styled after System Settings:
 - A sidebar with colored icon tiles and an accent-colored selection.
 - Forms laid out as grouped lists: label on the left, control on the right.
 - macOS-style switches, pop-up buttons, segmented controls and push buttons.
-- *Your services* and *Available services* shown as grouped lists with
+- _Your services_ and _Available services_ shown as grouped lists with
   chevrons.
-- The *Release Notes* and *About Ferdium* sidebar items removed.
+- The _Release Notes_ and _About Ferdium_ sidebar items removed.
 
 Behavior:
 
