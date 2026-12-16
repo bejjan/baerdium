@@ -366,3 +366,413 @@ body.darwin {
     }
   }
 }
+
+// Settings content, styled after System Settings' grouped forms: rows sit
+// in rounded white groups on a light grey pane, label on the left and
+// control on the right. The dashed separators between groups become space.
+$settings-row: "[data-type='franz-toggle'], [data-type='franz-input'], .franz-form__field";
+
+body.darwin {
+  .settings {
+    .settings__main {
+      background: #f5f5f7;
+    }
+
+    .settings__header {
+      background: #f5f5f7;
+
+      // The headline component colors these white for the old accent bar.
+      h1,
+      .settings__header-item {
+        color: inherit;
+      }
+    }
+
+    .settings__body {
+      margin: 0;
+      padding: 18px 28px 24px;
+      font-size: 13px;
+
+      // Group titles, left-aligned like System Settings.
+      .settings__section_header {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 18px 0 8px 4px;
+      }
+
+      hr.settings__hr,
+      hr.settings__hr-sections {
+        border: 0;
+        height: 0;
+        margin: 10px 0;
+      }
+
+      :is(#{$settings-row}) {
+        background: #fff;
+        margin: 0;
+        padding: 9px 12px;
+        min-height: 22px;
+        box-shadow:
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      // A hairline between rows, and rounded top and bottom on each group.
+      :is(#{$settings-row}) + :is(#{$settings-row}) {
+        box-shadow:
+          inset 0 1px 0 rgba(0, 0, 0, 0.07),
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      :is(#{$settings-row}):not(:is(#{$settings-row}) + *) {
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        box-shadow:
+          inset 0 1px 0 rgba(0, 0, 0, 0.06),
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      :is(#{$settings-row}):not(:has(+ :is(#{$settings-row}))) {
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        box-shadow:
+          inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      :is(#{$settings-row})
+        + :is(#{$settings-row}):not(:has(+ :is(#{$settings-row}))) {
+        box-shadow:
+          inset 0 1px 0 rgba(0, 0, 0, 0.07),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      :is(#{$settings-row}):not(:is(#{$settings-row}) + *):not(
+          :has(+ :is(#{$settings-row}))
+        ) {
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+      }
+
+      // Some rows sit alone inside a wrapper element right after a group;
+      // join them onto that group.
+      :is(#{$settings-row}):has(+ div > :is(#{$settings-row}):first-child) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      :is(#{$settings-row}) + div > :is(#{$settings-row}):first-child {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        box-shadow:
+          inset 0 1px 0 rgba(0, 0, 0, 0.07),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+          inset 1px 0 0 rgba(0, 0, 0, 0.06),
+          inset -1px 0 0 rgba(0, 0, 0, 0.06);
+      }
+
+      // Back-to-back separators would leave a double gap.
+      hr:has(+ hr),
+      div:has(> hr:last-child) + hr {
+        display: none;
+      }
+
+      // Switch rows: label on the left, switch on the right.
+      [data-type='franz-toggle'] label {
+        justify-content: space-between;
+        width: 100%;
+
+        > span {
+          order: 0;
+          margin: 0 16px 0 0;
+          color: inherit;
+          font-size: 13px;
+        }
+
+        > div {
+          order: 1;
+          flex: 0 0 auto;
+        }
+      }
+
+      // Text field and dropdown rows: label on the left, field on the right.
+      [data-type='franz-input'],
+      .franz-form__field {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 16px;
+
+        > label,
+        > .franz-form__label {
+          flex: 1 1 0;
+          min-width: 0;
+          margin: 0;
+          font-size: 13px;
+          color: inherit;
+
+          > span {
+            margin: 0;
+            font-size: 13px;
+            color: inherit;
+          }
+        }
+
+        > div:not(:first-child),
+        > select,
+        > .franz-form__input-wrapper {
+          flex: 0 1 48%;
+          margin: 0;
+        }
+      }
+
+      // Every remaining headline in the pane reads as a group title.
+      :is(h2, h3)[data-type='franz-headline'] {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 600;
+        color: inherit;
+        margin: 18px 0 8px 4px;
+        letter-spacing: 0;
+      }
+
+      // Dropdowns as macOS pop-up buttons, with the up/down chevrons.
+      .franz-form__field > .franz-form__select,
+      .franz-form__select {
+        -webkit-appearance: none;
+        min-width: 0;
+        max-width: 60%;
+        flex: 0 0 auto;
+        height: 24px;
+        padding: 0 24px 0 9px;
+        font-size: 13px;
+        color: rgba(0, 0, 0, 0.85);
+        background-color: #fff;
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjEwIiB2aWV3Qm94PSIwIDAgNyAxMCI+PHBhdGggZD0iTTEgMy41IDMuNSAxIDYgMy41TTEgNi41IDMuNSA5IDYgNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1vcGFjaXR5PSIuNiIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==');
+        background-origin: border-box;
+        background-position: right 9px center;
+        background-size: 7px 10px;
+        border: 0;
+        border-radius: 6px;
+        box-shadow:
+          0 0 0 0.5px rgba(0, 0, 0, 0.18),
+          0 1px 1.5px rgba(0, 0, 0, 0.1);
+      }
+
+      // Compact text fields.
+      [data-type='franz-input'] input,
+      .franz-form__input-wrapper .franz-form__input {
+        font-size: 13px;
+      }
+
+      .franz-form__input-wrapper {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 6px;
+
+        .franz-form__input {
+          padding: 4px 8px;
+        }
+      }
+
+      // Buttons as macOS push buttons: white with a hairline for secondary
+      // ones, the accent color for primary ones.
+      :is([data-type='franz-button'], .franz-form__button) {
+        border-radius: 6px;
+        font-size: 13px;
+        min-height: 24px;
+        height: auto;
+        padding: 0;
+
+        > div {
+          margin: 3px 12px;
+        }
+      }
+
+      .franz-form__button {
+        padding: 4px 14px;
+      }
+
+      // Space between a group and a button below it.
+      :is(#{$settings-row})
+        + :is([data-type='franz-button'], .franz-form__button) {
+        margin-top: 10px;
+      }
+
+      [data-type='franz-button'][class*='secondary'],
+      .franz-form__button--secondary {
+        background: #fff;
+        color: rgba(0, 0, 0, 0.85);
+        box-shadow:
+          0 0 0 0.5px rgba(0, 0, 0, 0.18),
+          0 1px 1.5px rgba(0, 0, 0, 0.1);
+      }
+
+      // Help text under a group, like a System Settings footnote.
+      .settings__help,
+      .settings__message {
+        font-size: 11px;
+        color: rgba(0, 0, 0, 0.5);
+        margin: 6px 12px 4px;
+        border: 0;
+        padding: 0;
+      }
+    }
+
+    // Tabs and filters as a macOS segmented control.
+    .recipes__navigation {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+
+      .badge {
+        margin: 0;
+        padding: 3px 12px;
+        border-radius: 0;
+        background: rgba(0, 0, 0, 0.06);
+        color: rgba(0, 0, 0, 0.8);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0;
+        box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.06);
+
+        &:first-child {
+          border-radius: 7px 0 0 7px;
+          padding-left: 14px;
+        }
+
+        &:not(:has(+ .badge)) {
+          border-radius: 0 7px 7px 0;
+          padding-right: 14px;
+          box-shadow: none;
+        }
+
+        &.badge--primary {
+          background: #fff;
+          color: rgba(0, 0, 0, 0.85);
+          border-radius: 6px;
+          box-shadow:
+            0 0 0 0.5px rgba(0, 0, 0, 0.12),
+            0 1px 2px rgba(0, 0, 0, 0.12);
+          position: relative;
+          z-index: 1;
+        }
+      }
+
+      .recipes__service-request {
+        margin-left: auto;
+        font-size: 12px;
+      }
+    }
+  }
+
+  &.theme__dark .settings {
+    .settings__main,
+    .settings__header {
+      background: #1e1e1e;
+    }
+
+    .settings__body {
+      :is(#{$settings-row}) {
+        background: #2a2a2a;
+        box-shadow:
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      :is(#{$settings-row}) + :is(#{$settings-row}) {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      :is(#{$settings-row}):not(:is(#{$settings-row}) + *) {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.05),
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      :is(#{$settings-row}):not(:has(+ :is(#{$settings-row}))) {
+        box-shadow:
+          inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      :is(#{$settings-row})
+        + :is(#{$settings-row}):not(:has(+ :is(#{$settings-row}))) {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      :is(#{$settings-row}):not(:is(#{$settings-row}) + *):not(
+          :has(+ :is(#{$settings-row}))
+        ) {
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      }
+
+      .franz-form__select {
+        color: rgba(255, 255, 255, 0.88);
+        background-color: #3a3a3c;
+        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjEwIiB2aWV3Qm94PSIwIDAgNyAxMCI+PHBhdGggZD0iTTEgMy41IDMuNSAxIDYgMy41TTEgNi41IDMuNSA5IDYgNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNzUiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=');
+        box-shadow:
+          0 0 0 0.5px rgba(255, 255, 255, 0.12),
+          0 1px 1.5px rgba(0, 0, 0, 0.3);
+      }
+
+      .franz-form__input-wrapper {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+
+      [data-type='franz-button'][class*='secondary'],
+      .franz-form__button--secondary {
+        background: #5a5a5d;
+        color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.3);
+      }
+
+      :is(#{$settings-row}) + div > :is(#{$settings-row}):first-child {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+          inset 1px 0 0 rgba(255, 255, 255, 0.05),
+          inset -1px 0 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .settings__help,
+      .settings__message {
+        color: rgba(255, 255, 255, 0.5);
+      }
+    }
+
+    .recipes__navigation .badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.85);
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+
+      &:not(:has(+ .badge)) {
+        box-shadow: none;
+      }
+
+      &.badge--primary {
+        background: #636366;
+        color: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+}

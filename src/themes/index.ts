@@ -11,7 +11,9 @@ export enum ThemeType {
 export const theme = (
   themeId: ThemeType,
   brandColor: string = themeBrandPrimary,
-  platform: string = process.platform,
+  // OS_PLATFORM lets a developer preview another platform's look, the same
+  // override index.html uses for the platform class on <body>.
+  platform: string = process.env.OS_PLATFORM || process.platform,
 ) => {
   const isDark = themeId === ThemeType.dark;
   const config = isDark

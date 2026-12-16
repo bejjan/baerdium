@@ -22,7 +22,7 @@ export default function withMacOSLook(
   const secondaryButton = isDark
     ? 'rgba(255, 255, 255, 0.14)'
     : 'rgba(0, 0, 0, 0.06)';
-  const inputHeight = 32;
+  const inputHeight = 26;
 
   return {
     ...config,
