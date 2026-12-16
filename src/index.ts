@@ -571,7 +571,11 @@ const createWindow = () => {
   if (isMac) {
     // Note: Do not remove the extension. See https://github.com/ferdium/ferdium-app/issues/1755 for explanation
     import('./electron/macOSPermissions.js').then(macOSPermissions => {
-      const { askFormacOSPermissions } = macOSPermissions;
+      // esbuild compiles the module to CommonJS without the annotation Node
+      // uses to detect named exports, so import() puts them on `default`.
+      const { askFormacOSPermissions } =
+        (macOSPermissions as { default?: typeof macOSPermissions }).default ??
+        macOSPermissions;
 
       setTimeout(() => askFormacOSPermissions(mainWindow!), ms('30s'));
     });
