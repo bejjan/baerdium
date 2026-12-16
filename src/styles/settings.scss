@@ -95,7 +95,8 @@
         color: $dark-theme-gray-lightest;
       }
 
-      &:hover {
+      // Not on the selected item: it keeps the accent color.
+      &:hover:not(.is-active) {
         background: color.adjust($dark-theme-gray-darker, $lightness: -5%);
 
         .badge {

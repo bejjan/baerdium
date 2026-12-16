@@ -347,38 +347,105 @@ body.darwin {
     }
   }
 
+  // Settings sidebar in the style of System Settings: each item has a small
+  // colored tile with a white symbol, the selection is the accent color, and
+  // there is no hover highlight.
   .settings-navigation {
     align-self: stretch;
     height: auto;
     width: 220px;
-    padding: 12px 10px;
+    padding: 10px;
     box-sizing: border-box;
     border-radius: 0;
     box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.08);
     background: #ececec;
-    gap: 2px;
+    gap: 1px;
 
     .settings-navigation__link {
-      height: 30px;
-      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      height: 28px;
+      padding: 0 8px 0 5px;
       border: 0;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 13px;
       color: rgba(0, 0, 0, 0.85);
+      text-align: left;
+      transition: none;
 
       &:hover:not(.is-active) {
-        background: rgba(0, 0, 0, 0.05);
+        background: transparent;
       }
 
       // The background stays the user's accent color.
       &.is-active {
         color: #fff;
+
+        .badge {
+          color: rgba(255, 255, 255, 0.85) !important;
+        }
       }
     }
 
+    // Item counts as quiet trailing numbers.
     .badge {
-      border-radius: 10px;
-      font-size: 11px;
+      margin-left: auto;
+      padding: 0;
+      min-width: 0;
+      border-radius: 0;
+      background: transparent !important;
+      color: rgba(0, 0, 0, 0.45) !important;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .settings-navigation__icon {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+
+      svg {
+        width: 13px !important;
+        height: 13px !important;
+        color: #fff;
+        fill: #fff;
+
+        path {
+          fill: #fff !important;
+        }
+      }
+
+      &--recipes {
+        background: linear-gradient(#5ad56f, #30b94c);
+      }
+
+      &--services {
+        background: linear-gradient(#3b9cff, #0a6fe8);
+      }
+
+      &--workspaces {
+        background: linear-gradient(#7a78f0, #5552d6);
+      }
+
+      &--account,
+      &--settings {
+        background: linear-gradient(#a3a3a8, #7d7d82);
+      }
+
+      &--team {
+        background: linear-gradient(#ffb340, #f28c00);
+      }
+
+      &--logout {
+        background: linear-gradient(#ff6a60, #e8382d);
+      }
     }
   }
 
@@ -431,13 +498,20 @@ body.darwin {
       .settings-navigation__link {
         color: rgba(255, 255, 255, 0.85);
 
-        &:hover:not(.is-active) {
-          background: rgba(255, 255, 255, 0.06);
-        }
-
+        // Ferdium's dark theme makes the selection grey; macOS uses the
+        // accent color in both appearances.
         &.is-active {
           color: #fff;
+          background: var(--ferdium-accent, #{$mac-blue});
         }
+      }
+
+      .badge {
+        color: rgba(255, 255, 255, 0.45) !important;
+      }
+
+      .settings-navigation__link.is-active .badge {
+        color: rgba(255, 255, 255, 0.85) !important;
       }
     }
   }
@@ -942,7 +1016,11 @@ body.darwin {
         cursor: default;
 
         &:hover {
-          background: rgba(0, 0, 0, 0.03);
+          background: transparent;
+        }
+
+        &:active {
+          background: rgba(0, 0, 0, 0.06);
         }
       }
 
@@ -1055,7 +1133,11 @@ body.darwin {
         border: 0;
 
         &:hover {
-          background: rgba(255, 255, 255, 0.04);
+          background: transparent;
+        }
+
+        &:active {
+          background: rgba(255, 255, 255, 0.08);
         }
       }
 
@@ -1180,9 +1262,11 @@ body.darwin {
     }
 
     // Workspace create bar: field and button on one line, same height.
+    // Field and button share a top edge and height, so an error message
+    // under the field doesn't shift them.
     .workspaces__create-form {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
 
       > * {
@@ -1191,11 +1275,35 @@ body.darwin {
 
       > :first-child {
         flex: 1;
+
+        > div:first-child {
+          height: 28px;
+          box-sizing: border-box;
+        }
+
+        input {
+          height: 26px;
+          font-size: 13px;
+        }
+
+        // The error message under the field.
+        > div:not(:first-child),
+        > p {
+          margin: 4px 0 0 2px;
+          font-size: 11px;
+        }
       }
 
       [data-type='franz-button'] {
         flex: 0 0 auto;
-        min-height: 26px;
+        height: 28px;
+        min-height: 28px;
+        border-radius: 6px;
+        font-size: 13px;
+
+        > div {
+          margin: 0 12px;
+        }
       }
     }
 
@@ -1528,6 +1636,160 @@ body.darwin {
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
           }
         }
+      }
+    }
+  }
+}
+
+// Items in the settings sidebar have icons only on macOS.
+.settings-navigation__icon {
+  display: none;
+}
+
+// No transitions on hover and press: macOS controls react instantly. The
+// switches keep a short slide, and the workspace drawer its animation.
+body.darwin {
+  *:not([data-type='franz-toggle'] *, .app__content),
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  [data-type='franz-toggle'] label > div > div,
+  [data-type='franz-toggle'] label > div > div > * {
+    transition-duration: 0.12s !important;
+  }
+}
+
+// Available services: the same list as Your services, one rounded group
+// with a row per service instead of a grid of tiles.
+body.darwin {
+  .settings .recipes__list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    margin-top: 12px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .settings .recipe-teaser {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 42px;
+    margin: 0;
+    padding: 0 30px 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13px;
+    text-align: left;
+    color: rgba(0, 0, 0, 0.85);
+    cursor: default;
+
+    &:hover {
+      background: transparent;
+    }
+
+    &:active {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    // Divider starting after the icon.
+    + .recipe-teaser::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 50px;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    // Chevron, as in Your services.
+    &::after {
+      content: '›';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-52%);
+      font-size: 18px;
+      color: rgba(0, 0, 0, 0.25);
+    }
+
+    .recipe-teaser__icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      border-radius: 7px;
+      object-fit: contain;
+    }
+
+    .recipe-teaser__label {
+      flex: 0 1 auto;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recipe-teaser__alias_label {
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: 11px;
+      color: rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recipe-teaser__dev-badge {
+      position: static;
+      order: 3;
+      margin-left: auto;
+      padding: 1px 6px;
+      border-radius: 4px;
+      box-shadow: none;
+      transform: none;
+      font-size: 10px;
+      line-height: 14px;
+    }
+  }
+
+  &.theme__dark {
+    .settings .recipes__list {
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .settings .recipe-teaser {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+
+      &:active {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      + .recipe-teaser::before {
+        border-top-color: rgba(255, 255, 255, 0.08);
+      }
+
+      &::after {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .recipe-teaser__alias_label {
+        color: rgba(255, 255, 255, 0.45);
       }
     }
   }

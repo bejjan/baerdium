@@ -1,3 +1,12 @@
+import {
+  mdiAccount,
+  mdiAccountMultiple,
+  mdiCog,
+  mdiLogout,
+  mdiMessageText,
+  mdiPlus,
+  mdiViewGrid,
+} from '@mdi/js';
 import { inject, observer } from 'mobx-react';
 import { Component } from 'react';
 import {
@@ -13,6 +22,17 @@ import {
   LOCAL_SERVER,
 } from '../../../config';
 import globalMessages from '../../../i18n/globalMessages';
+import Icon from '../../ui/icon';
+
+// A small colored tile with a white symbol in front of each item, as in
+// System Settings. Hidden on platforms other than macOS.
+const NavIcon = ({ icon, name }: { icon: string; name: string }) => (
+  <span
+    className={`settings-navigation__icon settings-navigation__icon--${name}`}
+  >
+    <Icon icon={icon} />
+  </span>
+);
 
 const messages = defineMessages({
   availableServices: {
@@ -34,14 +54,6 @@ const messages = defineMessages({
   team: {
     id: 'settings.navigation.team',
     defaultMessage: 'Manage Team',
-  },
-  releaseNotes: {
-    id: 'settings.navigation.releaseNotes',
-    defaultMessage: 'Release Notes',
-  },
-  supportFerdium: {
-    id: 'settings.navigation.supportFerdium',
-    defaultMessage: 'About Ferdium',
   },
   logout: {
     id: 'settings.navigation.logout',
@@ -101,6 +113,7 @@ class SettingsNavigation extends Component<IProps> {
               : 'settings-navigation__link'
           }
         >
+          <NavIcon icon={mdiPlus} name="recipes" />
           {intl.formatMessage(messages.availableServices)}
         </NavLink>
         <NavLink
@@ -111,6 +124,7 @@ class SettingsNavigation extends Component<IProps> {
               : 'settings-navigation__link'
           }
         >
+          <NavIcon icon={mdiMessageText} name="services" />
           {intl.formatMessage(messages.yourServices)}{' '}
           <span className="badge">{serviceCount}</span>
         </NavLink>
@@ -122,6 +136,7 @@ class SettingsNavigation extends Component<IProps> {
               : 'settings-navigation__link'
           }
         >
+          <NavIcon icon={mdiViewGrid} name="workspaces" />
           {intl.formatMessage(messages.yourWorkspaces)}{' '}
           <span className="badge">{workspaceCount}</span>
         </NavLink>
@@ -134,6 +149,7 @@ class SettingsNavigation extends Component<IProps> {
                 : 'settings-navigation__link'
             }
           >
+            <NavIcon icon={mdiAccount} name="account" />
             {intl.formatMessage(messages.account)}
           </NavLink>
         )}
@@ -146,6 +162,7 @@ class SettingsNavigation extends Component<IProps> {
                 : 'settings-navigation__link'
             }
           >
+            <NavIcon icon={mdiAccountMultiple} name="team" />
             {intl.formatMessage(messages.team)}
           </NavLink>
         )}
@@ -157,6 +174,7 @@ class SettingsNavigation extends Component<IProps> {
               : 'settings-navigation__link'
           }
         >
+          <NavIcon icon={mdiCog} name="settings" />
           {intl.formatMessage(globalMessages.settings)}
           {stores!.settings.app.automaticUpdates &&
             (stores!.ui.showServicesUpdatedInfoBar ||
@@ -167,26 +185,6 @@ class SettingsNavigation extends Component<IProps> {
               <span className="update-available">•</span>
             )}
         </NavLink>
-        <NavLink
-          to="/settings/releasenotes"
-          className={({ isActive }) =>
-            isActive
-              ? 'settings-navigation__link is-active'
-              : 'settings-navigation__link'
-          }
-        >
-          {intl.formatMessage(messages.releaseNotes)}
-        </NavLink>
-        <NavLink
-          to="/settings/support"
-          className={({ isActive }) =>
-            isActive
-              ? 'settings-navigation__link is-active'
-              : 'settings-navigation__link'
-          }
-        >
-          {intl.formatMessage(messages.supportFerdium)}
-        </NavLink>
         <span className="settings-navigation__expander" />
         <button
           type="button"
@@ -195,6 +193,7 @@ class SettingsNavigation extends Component<IProps> {
           className="settings-navigation__link"
           onClick={this.handleLogout.bind(this)}
         >
+          <NavIcon icon={mdiLogout} name="logout" />
           {isUsingWithoutAccount
             ? intl.formatMessage(messages.exitSession)
             : intl.formatMessage(messages.logout)}

@@ -591,6 +591,10 @@ const generateStyle = (settings, app) => {
     serviceWebviewBorderRadius,
   );
 
+  // The accent color as a variable, for styles that need it in places the
+  // generated overrides below don't reach.
+  style += `:root { --ferdium-accent: ${accentColor}; }`;
+
   // The stylesheets are built with Ferdium's purple, so any other color,
   // the macOS default blue included, needs the generated overrides.
   if (accentColor.toLowerCase() !== FERDIUM_ACCENT_COLOR.toLowerCase()) {
